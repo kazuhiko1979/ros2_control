@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dxl_test</name>
+  <version>0.0.0</version>
+  <description>Build check for using the XL330 driver in a ROS 2 C++ package.</description>
+  <maintainer email="maintainer@example.com">Workspace maintainer</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>dynamixel_sdk</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
