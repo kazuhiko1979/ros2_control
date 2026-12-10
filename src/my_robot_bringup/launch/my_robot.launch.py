@@ -16,7 +16,12 @@ def generate_launch_description():
     controllers_path = str(bringup_share / "config" / "my_robot_controllers.yaml")
     rviz_config_path = str(description_share / "rviz" / "urdf_config.rviz")
     robot_description = ParameterValue(
-        Command(["xacro ", quote(str(urdf_path))]),
+        Command([
+            "xacro ",
+            quote(str(urdf_path)),
+            " use_real_hardware:=",
+            LaunchConfiguration("use_real_hardware"),
+        ]),
         value_type=str,
     )
 
@@ -25,6 +30,11 @@ def generate_launch_description():
             "use_rviz",
             default_value="true",
             description="Start RViz to visualize the mobile robot.",
+        ),
+        DeclareLaunchArgument(
+            "use_real_hardware",
+            default_value="false",
+            description="Use the XL330 mobile base hardware.",
         ),
         Node(
             package="robot_state_publisher",

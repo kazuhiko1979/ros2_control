@@ -48,7 +48,7 @@ source "$HOME/project/workspaces/ros2_control/install/setup.bash" &&
     --params-file "$controllers_yaml"
 ```
 
-YAML のパスとモック `MobileBaseHardwareInterface` の起動ログを確認し、このターミナルも起動したままにする。`Package not found` が出た場合は、ワークスペースの `install/setup.bash` をこのターミナルで読み込めているか確認する。
+YAML のパスとモックで動く `MobileBase` の起動ログを確認し、このターミナルも起動したままにする。`Package not found` が出た場合は、ワークスペースの `install/setup.bash` をこのターミナルで読み込めているか確認する。
 
 ### 3. ターミナル3でコントローラーを有効化する
 

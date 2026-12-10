@@ -2,7 +2,10 @@
 
 #include <cmath>
 #include <exception>
+#include <stdexcept>
+#include <string>
 
+#include "pluginlib/class_list_macros.hpp"
 #include "rclcpp/logging.hpp"
 
 namespace my_robot_hardware
@@ -34,9 +37,38 @@ CallbackReturn MobileBaseHardwareInterface::on_init(
     return result;
   }
 
-  left_motor_id_ = 10;
-  right_motor_id_ = 20;
-  port_ = "/dev/ttyACM0";
+  const auto & hardware_parameters = params.hardware_info.hardware_parameters;
+  try {
+    const auto get_motor_id = [&hardware_parameters](const std::string & name) {
+        const auto parameter = hardware_parameters.find(name);
+        if (parameter == hardware_parameters.end()) {
+          throw std::invalid_argument("missing hardware parameter '" + name + "'");
+        }
+
+        std::size_t parsed_characters = 0;
+        const int motor_id = std::stoi(parameter->second, &parsed_characters);
+        if (parsed_characters != parameter->second.size() || motor_id < 1 || motor_id > 252) {
+          throw std::invalid_argument("invalid Dynamixel ID in hardware parameter '" + name + "'");
+        }
+        return motor_id;
+      };
+
+    left_motor_id_ = get_motor_id("left_motor_id");
+    right_motor_id_ = get_motor_id("right_motor_id");
+    if (left_motor_id_ == right_motor_id_) {
+      throw std::invalid_argument("left_motor_id and right_motor_id must be different");
+    }
+
+    const auto port = hardware_parameters.find("dynamixel_port");
+    if (port == hardware_parameters.end() || port->second.empty()) {
+      throw std::invalid_argument("missing or empty hardware parameter 'dynamixel_port'");
+    }
+    port_ = port->second;
+  } catch (const std::exception & error) {
+    RCLCPP_ERROR(get_logger(), "Invalid hardware parameters: %s", error.what());
+    return CallbackReturn::ERROR;
+  }
+
   driver_ = std::make_shared<XL330Driver>(port_);
   return CallbackReturn::SUCCESS;
 }
@@ -149,3 +181,6 @@ bool MobileBaseHardwareInterface::disable_motors()
 }
 
 }  // namespace my_robot_hardware
+
+PLUGINLIB_EXPORT_CLASS(
+  my_robot_hardware::MobileBaseHardwareInterface, hardware_interface::SystemInterface)

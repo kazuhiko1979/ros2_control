@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<library path="my_robot_hardware">
+  <class
+    name="my_robot_hardware/MobileBaseHardwareInterface"
+    type="my_robot_hardware::MobileBaseHardwareInterface"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>Hardware interface for a mobile base with two DYNAMIXEL XL330 motors.</description>
+  </class>
+</library>

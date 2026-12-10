@@ -1,5 +1,6 @@
 <launch>
     <arg name="use_rviz" default="true" description="Start RViz to visualize the mobile robot." />
+    <arg name="use_real_hardware" default="false" description="Use the XL330 mobile base hardware." />
 
     <let name="urdf_path"
          value="$(find-pkg-share my_robot_description)/urdf/my_robot.urdf.xacro" />
@@ -9,7 +10,8 @@
          value="$(find-pkg-share my_robot_description)/rviz/urdf_config.rviz" />
 
     <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
-        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+        <param name="robot_description"
+               value="$(command 'xacro $(var urdf_path) use_real_hardware:=$(var use_real_hardware)')" />
     </node>
 
     <node pkg="controller_manager" exec="ros2_control_node" output="screen">
