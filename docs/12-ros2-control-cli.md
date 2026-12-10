@@ -26,7 +26,7 @@ ros2 control list_hardware_components
 | `list_controllers --claimed-interfaces` | 起動済みのコントローラーと、各コントローラーが使う指令口 | `joint_state_broadcaster` と `diff_drive_controller` がともに `active`。左右輪の速度指令を確保していたのは `diff_drive_controller` |
 | `list_controller_types` | Controller Manager が使えるプラグインの型 | この環境では29種類。実習で使う `joint_state_broadcaster/JointStateBroadcaster` と `diff_drive_controller/DiffDriveController` を確認 |
 | `list_hardware_interfaces` | 書き込める指令と、読み出せる状態 | 左右輪の `velocity` 指令は両方とも `[available] [claimed]`。状態は左右それぞれ `position` と `velocity` の計4つ |
-| `list_hardware_components` | 登録した機器の名前、プラグイン、動作状態 | `MobileBaseHardwareInterface` が `active`。型は `system`、プラグインは `mock_components/GenericSystem`、読み書きは 50 Hz |
+| `list_hardware_components` | 登録した機器の名前、プラグイン、動作状態 | `MobileBase` が `active`。型は `system`、プラグインは `mock_components/GenericSystem`、読み書きは 50 Hz |
 
 **`available` は利用可能、`claimed` はコントローラーが使用中**という意味。車輪1つの同じ指令口に書き込めるコントローラーは同時に1つ。車輪の速さなどを読む状態口は複数のコントローラーで共有できる。一覧の `diff_drive_controller/linear/velocity` と `diff_drive_controller/angular/velocity` は、別のコントローラーと接続するときに使う車体速度の入力口。今回の起動では `cmd_vel` トピックから指令するため、どちらも `unclaimed` だった。 [インターフェースの割り当て](https://control.ros.org/jazzy/doc/getting_started/getting_started.html#controller-manager) · [差動二輪コントローラーの連結用入力](https://control.ros.org/jazzy/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html#references)
 
