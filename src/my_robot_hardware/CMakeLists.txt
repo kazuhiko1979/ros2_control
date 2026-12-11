@@ -8,7 +8,10 @@ find_package(rclcpp REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(dynamixel_sdk REQUIRED)
 
-add_library(${PROJECT_NAME} SHARED src/mobile_base_hardware_interface.cpp)
+add_library(${PROJECT_NAME} SHARED
+  src/arm_hardware_interface.cpp
+  src/mobile_base_hardware_interface.cpp
+)
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(${PROJECT_NAME} PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:arg name="arm_read_only" default="false" />
+
+    <ros2_control name="Arm" type="system">
+        <hardware>
+            <xacro:if value="$(arg use_real_arm_hardware)">
+                <plugin>my_robot_hardware/ArmHardwareInterface</plugin>
+                <param name="joint1_motor_id">10</param>
+                <param name="joint2_motor_id">20</param>
+                <param name="dynamixel_port">/dev/ttyACM0</param>
+                <xacro:if value="$(arg arm_read_only)">
+                    <param name="read_only">true</param>
+                </xacro:if>
+                <xacro:unless value="$(arg arm_read_only)">
+                    <param name="read_only">false</param>
+                </xacro:unless>
+            </xacro:if>
+            <xacro:unless value="$(arg use_real_arm_hardware)">
+                <plugin>mock_components/GenericSystem</plugin>
+                <param name="calculate_dynamics">true</param>
+            </xacro:unless>
+        </hardware>
+
+        <joint name="arm_joint1">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="arm_joint2">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+    </ros2_control>
+
+</robot>

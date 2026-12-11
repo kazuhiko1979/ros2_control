@@ -21,6 +21,10 @@ def generate_launch_description():
             quote(str(urdf_path)),
             " use_real_hardware:=",
             LaunchConfiguration("use_real_hardware"),
+            " use_real_arm_hardware:=",
+            LaunchConfiguration("use_real_arm_hardware"),
+            " arm_read_only:=",
+            LaunchConfiguration("arm_read_only"),
         ]),
         value_type=str,
     )
@@ -35,6 +39,16 @@ def generate_launch_description():
             "use_real_hardware",
             default_value="false",
             description="Use the XL330 mobile base hardware.",
+        ),
+        DeclareLaunchArgument(
+            "use_real_arm_hardware",
+            default_value="false",
+            description="Use the XL330 arm hardware and mock the mobile base.",
+        ),
+        DeclareLaunchArgument(
+            "arm_read_only",
+            default_value="false",
+            description="Read the real arm positions with motor torque disabled.",
         ),
         Node(
             package="robot_state_publisher",
@@ -54,6 +68,7 @@ def generate_launch_description():
             arguments=[
                 "joint_state_broadcaster",
                 "diff_drive_controller",
+                "arm_joints_controller",
                 "--param-file",
                 controllers_path,
             ],
