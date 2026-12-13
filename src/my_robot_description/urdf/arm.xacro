@@ -17,6 +17,13 @@
             <origin xyz="0 0 ${arm_base_height / 2.0}" rpy="0 0 0" />
             <material name="orange" />
         </visual>
+        <collision>
+            <origin xyz="0 0 ${arm_base_height / 2.0}" />
+            <geometry>
+                <box size="${arm_base_length} ${arm_base_width} ${arm_base_height}" />
+            </geometry>
+        </collision>
+        <xacro:box_inertial mass="0.2" length="${arm_base_length}" width="${arm_base_width}" height="${arm_base_height}" />
     </link>
 
     <link name="forearm_link">
@@ -27,6 +34,14 @@
             <origin xyz="0 0 ${forearm_length / 2.0}" rpy="0 0 0" />
             <material name="yellow" />
         </visual>
+        <collision>
+            <origin xyz="0 0 ${forearm_length / 2.0}" />
+            <geometry>
+                <cylinder radius="${forearm_radius}" length="${forearm_length}" />
+            </geometry>
+        </collision>
+        <xacro:cylinder_inertial mass="0.15" radius="${forearm_radius}" length="${forearm_length}"
+                                 center_z="${forearm_length / 2.0}" roll="0" />
     </link>
 
     <link name="hand_link">
@@ -37,6 +52,14 @@
             <origin xyz="0 0 ${hand_length / 2.0}" rpy="0 0 0" />
             <material name="orange" />
         </visual>
+        <collision>
+            <origin xyz="0 0 ${hand_length / 2.0}" />
+            <geometry>
+                <cylinder radius="${hand_radius}" length="${hand_length}" />
+            </geometry>
+        </collision>
+        <xacro:cylinder_inertial mass="0.1" radius="${hand_radius}" length="${hand_length}"
+                                 center_z="${hand_length / 2.0}" roll="0" />
     </link>
 
     <joint name="arm_joint1" type="revolute">

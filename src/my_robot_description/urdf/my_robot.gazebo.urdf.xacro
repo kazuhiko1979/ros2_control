@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="my_robot_model.xacro" />
+
+    <!-- The fixed caster supports the chassis and slides during turns. -->
+    <gazebo reference="caster_wheel_link">
+        <mu1>0.01</mu1>
+        <mu2>0.01</mu2>
+    </gazebo>
+
+    <xacro:macro name="gazebo_drive_joint" params="prefix">
+        <joint name="base_${prefix}_wheel_joint">
+            <command_interface name="velocity" />
+            <state_interface name="velocity" />
+            <state_interface name="position" />
+        </joint>
+    </xacro:macro>
+    <xacro:macro name="gazebo_arm_joint" params="index">
+        <joint name="arm_joint${index}">
+            <command_interface name="position" />
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+    </xacro:macro>
+
+    <ros2_control name="GazeboSystem" type="system">
+        <hardware>
+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+        <xacro:gazebo_drive_joint prefix="right" />
+        <xacro:gazebo_drive_joint prefix="left" />
+        <xacro:gazebo_arm_joint index="1" />
+        <xacro:gazebo_arm_joint index="2" />
+    </ros2_control>
+
+    <gazebo>
+        <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>$(find my_robot_bringup)/config/my_robot_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
+</robot>
