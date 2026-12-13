@@ -17,6 +17,13 @@
             <origin xyz="0 0 ${base_height / 2.0}" rpy="0 0 0" />
             <material name="blue" />
         </visual>
+        <collision>
+            <origin xyz="0 0 ${base_height / 2.0}" />
+            <geometry>
+                <box size="${base_length} ${base_width} ${base_height}" />
+            </geometry>
+        </collision>
+        <xacro:box_inertial mass="3.0" length="${base_length}" width="${base_width}" height="${base_height}" />
     </link>
 
     <xacro:macro name="wheel_link" params="prefix">
@@ -28,6 +35,13 @@
                 <origin xyz="0 0 0" rpy="${pi / 2.0} 0 0" />
                 <material name="grey" />
             </visual>
+            <collision>
+                <geometry>
+                    <sphere radius="${wheel_radius}" />
+                </geometry>
+            </collision>
+            <xacro:cylinder_inertial mass="0.25" radius="${wheel_radius}" length="${wheel_length}"
+                                     center_z="0" roll="${pi / 2.0}" />
         </link>
     </xacro:macro>
 
@@ -42,6 +56,12 @@
             <origin xyz="0 0 0" rpy="0 0 0" />
             <material name="grey" />
         </visual>
+        <collision>
+            <geometry>
+                <sphere radius="${wheel_radius / 2.0}" />
+            </geometry>
+        </collision>
+        <xacro:sphere_inertial mass="0.1" radius="${wheel_radius / 2.0}" />
     </link>
 
     <joint name="base_joint" type="fixed">

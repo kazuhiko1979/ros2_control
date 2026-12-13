@@ -17,4 +17,32 @@
         <color rgba="1.0 1.0 0 1" />
     </material>
 
+    <xacro:macro name="box_inertial" params="mass length width height">
+        <inertial>
+            <origin xyz="0 0 ${height / 2.0}" />
+            <mass value="${mass}" />
+            <inertia ixx="${mass * (width**2 + height**2) / 12.0}"
+                     iyy="${mass * (length**2 + height**2) / 12.0}"
+                     izz="${mass * (length**2 + width**2) / 12.0}"
+                     ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="cylinder_inertial" params="mass radius length center_z roll">
+        <inertial>
+            <origin xyz="0 0 ${center_z}" rpy="${roll} 0 0" />
+            <mass value="${mass}" />
+            <inertia ixx="${mass * (3 * radius**2 + length**2) / 12.0}"
+                     iyy="${mass * (3 * radius**2 + length**2) / 12.0}"
+                     izz="${mass * radius**2 / 2.0}" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="sphere_inertial" params="mass radius">
+        <xacro:property name="moment" value="${2.0 * mass * radius**2 / 5.0}" />
+        <inertial>
+            <mass value="${mass}" />
+            <inertia ixx="${moment}" iyy="${moment}" izz="${moment}" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </xacro:macro>
 </robot>
