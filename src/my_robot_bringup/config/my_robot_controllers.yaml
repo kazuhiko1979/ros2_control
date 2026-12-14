@@ -11,6 +11,9 @@ controller_manager:
     arm_joints_controller:
       type: forward_command_controller/ForwardCommandController
 
+    my_arm_controller:
+      type: my_robot_controllers/MyController
+
 diff_drive_controller:
   ros__parameters:
     left_wheel_names: ["base_left_wheel_joint"]
@@ -35,3 +38,9 @@ arm_joints_controller:
   ros__parameters:
     joints: ["arm_joint1", "arm_joint2"]
     interface_name: position
+
+my_arm_controller:
+  ros__parameters:
+    joints: ["arm_joint1", "arm_joint2"]
+    interface_name: position
+    coefficient: 0.05

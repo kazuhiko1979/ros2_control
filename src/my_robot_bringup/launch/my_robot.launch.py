@@ -50,6 +50,12 @@ def generate_launch_description():
             default_value="false",
             description="Read the real arm positions with motor torque disabled.",
         ),
+        DeclareLaunchArgument(
+            "arm_controller",
+            default_value="arm_joints_controller",
+            choices=["arm_joints_controller", "my_arm_controller"],
+            description="Arm position controller to activate.",
+        ),
         Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",
@@ -68,7 +74,7 @@ def generate_launch_description():
             arguments=[
                 "joint_state_broadcaster",
                 "diff_drive_controller",
-                "arm_joints_controller",
+                LaunchConfiguration("arm_controller"),
                 "--param-file",
                 controllers_path,
             ],
