@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<library path="my_robot_controllers">
+  <class
+    name="my_robot_controllers/MyController"
+    type="my_robot_controllers::MyController"
+    base_class_type="controller_interface::ControllerInterface">
+    <description>Computes joint commands from target and measured values using a configurable weight.</description>
+  </class>
+</library>

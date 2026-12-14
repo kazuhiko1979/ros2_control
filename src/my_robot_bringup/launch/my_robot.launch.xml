@@ -3,6 +3,10 @@
     <arg name="use_real_hardware" default="false" description="Use the XL330 mobile base hardware." />
     <arg name="use_real_arm_hardware" default="false" description="Use the XL330 arm hardware and mock the mobile base." />
     <arg name="arm_read_only" default="false" description="Read the real arm positions with motor torque disabled." />
+    <arg name="arm_controller" default="arm_joints_controller" description="Arm position controller to activate.">
+        <choice value="arm_joints_controller" />
+        <choice value="my_arm_controller" />
+    </arg>
 
     <let name="urdf_path"
          value="$(find-pkg-share my_robot_description)/urdf/my_robot.urdf.xacro" />
@@ -21,7 +25,7 @@
     </node>
 
     <node pkg="controller_manager" exec="spawner" output="screen"
-          args="joint_state_broadcaster diff_drive_controller arm_joints_controller --param-file $(var controllers_path)" />
+          args="joint_state_broadcaster diff_drive_controller $(var arm_controller) --param-file $(var controllers_path)" />
 
     <node pkg="rviz2" exec="rviz2" output="screen" if="$(var use_rviz)"
           args="-d $(var rviz_config_path) -f odom" />
